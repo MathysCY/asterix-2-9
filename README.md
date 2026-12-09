@@ -9,7 +9,7 @@
 [![PWA](https://img.shields.io/badge/App-Installable%20PWA-ededef?style=flat-square)](ground-station/public/manifest.webmanifest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-9ca3af?style=flat-square)](LICENSE)
 
-**Astérix 2-9** (a tribute to *Astérix A-1*, France's first satellite launched in 1965) is a full-stack **Software-in-the-Loop (SIL)** aerospace engineering platform built to model real flight/ground boundaries: deterministic **C++20 onboard flight software**, a **6-DoF Sun-Synchronous LEO physics engine**, **CCSDS binary TM/TC framing**, autonomous **FDIR** fault isolation, and a dark-first **3D Flight OS Mission Control** installable as a desktop/mobile **Progressive Web App**.
+**Astérix 2-9** (a tribute to *Astérix A-1*, France's first satellite launched in 1965) is a full-stack **Software-in-the-Loop (SIL)** aerospace engineering platform built to model real flight/ground boundaries: deterministic **C++20 onboard flight software**, a **6-DoF Sun-Synchronous LEO physics engine**, **CCSDS binary TM/TC framing**, autonomous **FDIR** fault isolation, and a **3D Flight OS Mission Control**
 
 ![Astérix 2-9 Flight OS — 3D Orbital Digital Twin & Mission Control](docs/assets/flight_os_preview.png)
 
