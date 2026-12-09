@@ -1,0 +1,65 @@
+name: Astérix 2-9 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  fsw-cpp20:
+    name: Flight Software (C++20 / CMake / CTest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build tools
+        run: sudo apt-get update && sudo apt-get install -y cmake ninja-build g++
+      - name: Configure & Build
+        run: |
+          cmake -S fsw -B fsw/build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build fsw/build
+      - name: Run CTest Unit Tests & Selftest
+        run: |
+          ctest --test-dir fsw/build --output-on-failure
+          ./fsw/build/asterix_fsw --selftest
+      - name: Upload FSW binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: asterix-fsw-linux
+          path: fsw/build/asterix_fsw
+
+  sim-python:
+    name: Orbital Digital Twin & SIL Integration (Python 3.12)
+    needs: fsw-cpp20
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: asterix-fsw-linux
+          path: fsw/build
+      - name: Make FSW executable
+        run: chmod +x fsw/build/asterix_fsw
+      - uses: astral-sh/setup-uv@v5
+      - name: Sync & Run Pytest SIL Suite
+        working-directory: sim
+        run: |
+          uv sync --python 3.12
+          uv run pytest -v
+
+  ground-station-web:
+    name: Mission Control 3D (TypeScript / Vite)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: ground-station/package-lock.json
+      - name: Install, Typecheck & Build
+        working-directory: ground-station
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build

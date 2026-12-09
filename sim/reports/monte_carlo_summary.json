@@ -1,0 +1,52 @@
+{
+  "total_runs": 100,
+  "seed": 42,
+  "wall_time_s": 21.23,
+  "detumbling": {
+    "runs": 60,
+    "success_count": 60,
+    "success_rate_pct": 100.0,
+    "mean_time_s": 5.5,
+    "p95_time_s": 7.8,
+    "max_time_s": 9.0
+  },
+  "pointing": {
+    "sunlit_runs": 37,
+    "mean_error_deg": 4.53,
+    "p95_error_deg": 2.26,
+    "mean_mekf_est_deg": 0.2,
+    "p95_mekf_est_deg": 0.34
+  },
+  "fdir": {
+    "FDIR-01 EPS": {
+      "runs": 8,
+      "detection_rate_pct": 100.0,
+      "recovery_rate_pct": 100.0,
+      "mean_detect_time_s": 0.5
+    },
+    "FDIR-02 RW Stall": {
+      "runs": 8,
+      "detection_rate_pct": 100.0,
+      "recovery_rate_pct": 100.0,
+      "mean_detect_time_s": 0.47
+    },
+    "FDIR-03 Gyro Drift": {
+      "runs": 8,
+      "detection_rate_pct": 100.0,
+      "recovery_rate_pct": 100.0,
+      "mean_detect_time_s": 0.93
+    },
+    "FDIR-04 Thermal": {
+      "runs": 8,
+      "detection_rate_pct": 100.0,
+      "recovery_rate_pct": 100.0,
+      "mean_detect_time_s": 19.2
+    },
+    "FDIR-05 Watchdog": {
+      "runs": 8,
+      "detection_rate_pct": 100.0,
+      "recovery_rate_pct": 100.0,
+      "mean_detect_time_s": 12.1
+    }
+  }
+}
