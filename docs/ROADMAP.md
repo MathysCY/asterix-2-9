@@ -4,10 +4,6 @@
 
 ---
 
-## 1. Vision & Objectif Portfolio
-
-Ce projet est conçu pour répondre directement aux attentes des équipes **Systems Engineering**, **Flight Software (FSW)**, **GNC** et **Embedded Systems** de l'industrie spatiale (Airbus Defence and Space, Thales Alenia Space, ArianeGroup, CNES, The Exploration Company, MDA Space, Rocket Lab) :
-
 - **Architecture Bord / Sol rigoureuse** : séparation stricte entre le calculateur de vol (`fsw/`, C++20), le simulateur physique de l'environnement spatial (`sim/`, Python 3.12) et le segment sol opérateur (`ground-station/`, TypeScript + React + Three.js).
 - **Standards spatiaux réels** : paquets binaires inspirés de **CCSDS 133.0-B-2** (Space Packet Protocol) et **ECSS PUS** (Services TC/TM, ACK/NACK, CRC-16 CCITT-FALSE), zéro allocation dynamique dans la boucle temps réel 10 Hz, couche d'abstraction matérielle (**HAL**) prête pour portage HIL sur STM32 / FreeRTOS.
 - **Sûreté de fonctionnement (FDIR)** : détection, isolation et récupération autonome de pannes injectables en direct (sous-tension batterie, blocage de roue à réaction, dérive/gel de gyroscope, surchauffe thermique, perte de lien sol).
