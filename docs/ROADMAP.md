@@ -162,4 +162,3 @@ Tous les outils et dépendances ci-dessous ont été installés et vérifiés su
 | **Calcul & API Python** | `numpy`, `scipy`, `fastapi`, `uvicorn`, `websockets`, `pydantic`, `matplotlib` | `numpy 2.5.5`, `scipy 1.18.1`, `fastapi 0.166.0` | Vérifié (imports OK) |
 | **Tests Python** | `pytest`, `pytest-asyncio`, `httpx` | `pytest 9.2.0` | Vérifié |
 | **Frontend & 3D** | `Node.js`, `npm`, `React`, `Three.js`, `TypeScript`, `Vite`, `Tailwind CSS` | `Node v26.12.1`, `TS 5.9.3`, `Vite 6.4.6` | Vérifié (`ground-station/node_modules`) |
-| **Git & Publication** | `git`, `GitHub CLI (gh)` | `git 2.45.1`, `gh 2.106.1` | Vérifié |
