@@ -87,9 +87,6 @@ flowchart LR
 
 ## 5. Plan d'Action Détaillé en 7 Phases
 
-### Phase 0 — Setup Environnement, Toolchains & Squelette
-- **Objectifs** : Initialiser le dépôt Git `Astérix 2-9`, installer la toolchain C++20/CMake/Ninja, configurer l'environnement Python 3.12 (`uv`), installer le frontend React/TypeScript/Three.js (`npm`), installer `gh`.
-- **Critères de validation** : `g++ -std=c++20` compile un binaire test, `uv run python` importe toutes les libs scientifiques, `npx tsc` et `npx vite` répondent sans erreur.
 
 ### Phase 1 — Protocole Binaire CCSDS & ICD (`docs/ICD_CCSDS.md`, `fsw/`, `sim/`)
 - **Livrables** :
